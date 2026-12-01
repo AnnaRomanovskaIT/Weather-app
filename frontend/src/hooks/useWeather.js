@@ -12,7 +12,6 @@ function useWeather() {
     const [dailyWeather, setDailyWeather] = useState(null);
 
     const [selectedHour, setSelectedHour] = useState(null);
-
     const [selectedDate, setSelectedDate] = useState(null);
 
     const [loading, setLoading] = useState(false);
@@ -26,7 +25,7 @@ function useWeather() {
         setHourlyWeather(null);
         setDailyWeather(null);
         setSelectedHour(null);
-        setSelectedDate(daily.forecast[0]?.time);
+        setSelectedDate(null);
 
         try {
             const [hourly, daily] = await Promise.all([
@@ -44,6 +43,7 @@ function useWeather() {
 
             setHourlyWeather(hourly);
             setDailyWeather(daily);
+            setSelectedDate(daily.forecast[0]?.time);
 
             const now = new Date();
 
@@ -87,28 +87,29 @@ function useWeather() {
             setLoading(false);
         }
     }
-        
-        function resetWeather() {
-    setSelectedLocation(null);
-    setHourlyWeather(null);
-    setDailyWeather(null);
-    setSelectedHour(null);
-    setError(null);
-}
 
-return {
-    selectedLocation,
-    hourlyWeather,
-    dailyWeather,
-    selectedHour,
-    selectedDate,
-    loading,
-    error,
-    selectLocation,
-    selectDay,
-    setSelectedHour,
-    resetWeather,
-};
+    function resetWeather() {
+        setSelectedLocation(null);
+        setHourlyWeather(null);
+        setDailyWeather(null);
+        setSelectedHour(null);
+        setSelectedDate(null);
+        setError(null);
+    }
+
+    return {
+        selectedLocation,
+        hourlyWeather,
+        dailyWeather,
+        selectedHour,
+        selectedDate,
+        loading,
+        error,
+        selectLocation,
+        selectDay,
+        setSelectedHour,
+        resetWeather,
+    };
 }
 
 export default useWeather;

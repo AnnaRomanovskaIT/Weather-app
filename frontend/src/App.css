@@ -4,6 +4,39 @@
     margin: 0 auto;
     padding: 24px;
     box-sizing: border-box;
+
+    font-family: var(--sans);
+    font-size: 16px;
+    color: var(--text);
+}
+
+.app input,
+.app button {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* Main section titles */
+h2 {
+    font-size: 20px;
+}
+
+/* Small section labels */
+.air-conditions h2,
+.daily-forecast h2 {
+    font-size: 14px;
+}
+
+/* Forecast text */
+.forecast-time,
+.daily-day,
+.daily-temperature {
+    font-size: 14px;
+}
+
+/* Main values */
+.condition-value {
+    font-size: 24px;
 }
 
 /* Search */
@@ -31,8 +64,6 @@
 
     background: #1f2b3d;
     color: var(--text-h);
-
-    font-size: 16px;
     outline: none;
 }
 
@@ -53,7 +84,6 @@
     background: var(--accent);
     color: white;
 
-    font-size: 16px;
     font-weight: 600;
 
     cursor: pointer;
@@ -102,7 +132,6 @@
 .location-result span {
     margin-top: 3px;
     color: var(--text);
-    font-size: 0.9rem;
 }
 
 /* Dashboard */
@@ -239,7 +268,6 @@
 
 .air-conditions h2 {
     margin-bottom: 20px;
-    font-size: 14px;
     text-transform: uppercase;
 }
 
@@ -256,12 +284,10 @@
 }
 
 .condition-label {
-    font-size: 14px;
     color: #9ba8b8;
 }
 
 .condition-value {
-    font-size: 24px;
     font-weight: 600;
 }
 
@@ -275,7 +301,6 @@
 
 .daily-forecast h2 {
     margin-bottom: 20px;
-    font-size: 16px;
     text-transform: uppercase;
 }
 
